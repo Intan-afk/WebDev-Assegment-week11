@@ -16,13 +16,11 @@ class PostFactory extends Factory
      * @return array<string, mixed>
      */
     public function definition(): array
-    {
-        return [
-            'kategori' => $this->faker->word(),
-            'judul' => $this->faker->sentence(),
-            'ringkasan' => $this->faker->paragraph(),
-            'created_at' => now(),
-            'updated_at' => now(),
-        ];
-    }
+{
+    return [
+        'kategori'  => fake()->randomElement(['Laravel', 'Tailwind CSS', 'Proyek']),
+        'judul'     => fake()->sentence(4),
+        'ringkasan' => fake()->sentence(15),
+    ];
+}
 }
