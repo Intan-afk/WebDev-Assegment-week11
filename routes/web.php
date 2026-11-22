@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Models\About;
 use App\Models\Post;
 use App\Models\Hobi;
+use App\Models\Skill;
 
 Route::get('/', function () {
     return view('partials.home', [
@@ -13,16 +14,11 @@ Route::get('/', function () {
 })->name('home');
 
 Route::get('/about', function () {
-    $about  = About::firstOrFail();
-    $skills = About::pluck('skill')->filter()->values()->all();
+    $table_about = About::all();
+    $table_skills = Skill::all();
 
-    return view('partials.about', [
-        'nama'      => $about->name,
-        'role'      => $about->role,
-        'deskripsi' => $about->description,
-        'keahlian'  => $skills,
-        'gambar'    => $about->image,
-    ]);
+    return view('partials.about', 
+        compact('table_about', 'table_skills'));
 })->name('about');
 
 Route::get('/blog', function () {

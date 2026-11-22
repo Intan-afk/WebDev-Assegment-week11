@@ -1,13 +1,8 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Halaman Home</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-</head>
-<body class="min-h-screen flex flex-col background">
-    @include('partials.navbar')
+@extends ('Layout.app')
+
+@section('title', 'Home')
+
+@section('content')
 
     <main class="flex-1 w-full max-w-7xl mx-auto px-4 md:px-8 py-10">
         <div class="w-full mx-auto lg:max-w-3xl rounded-xl border border-blue-200 bg-blue-100 p-5 sm:p-8 lg:p-12 shadow-sm">
@@ -34,16 +29,14 @@
         <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             @foreach ($hobi as $item)
                 <div class="bg-white border border-slate-300 rounded-lg overflow-hidden shadow-sm">
-                    <img src="{{ asset('img/' . $item->gambar) }}" alt="{{ $item->nama }}" class="h-40 w-full object-cover">
+                    <img src="{{ asset('img/' . $item['gambar']) }}" alt="{{ $item['nama'] }}" class="h-40 w-full object-cover">
                     <div class="p-4">
-                        <h3 class="text-lg font-semibold text-slate-900">{{ $item->nama }}</h3>
-                        <p class="mt-2 text-slate-600">{{ $item->deskripsi }}</p>
+                        <h3 class="text-lg font-semibold text-slate-900">{{ $item['nama'] }}</h3>
+                        <p class="mt-2 text-slate-600">{{ $item['deskripsi'] }}</p>
                     </div>
                 </div>
             @endforeach
         </div>
     </main>
 
-    @include('partials.footer')
-</body>
-</html>
+@endsection

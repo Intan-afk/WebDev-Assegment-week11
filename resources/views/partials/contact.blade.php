@@ -1,13 +1,7 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hubungi Saya</title>
-    @vite('resources/css/app.css')
-</head>
-<body class="min-h-screen flex flex-col">
-    @include('partials.navbar')
+@extends('Layout.app')
+@section('title', 'Contact')
+
+@section('content')
 
     <main class="flex-1 w-full max-w-7xl mx-auto px-4 md:px-8 py-10">
         <h1 class="text-center text-2xl sm:text-3xl font-bold text-slate-900">Hubungi saya</h1>
@@ -26,6 +20,4 @@
         </div>
     </main>
 
-    @include('partials.footer')
-</body>
-</html>
+@endsection
