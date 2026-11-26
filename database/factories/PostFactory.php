@@ -18,6 +18,7 @@ class PostFactory extends Factory
     public function definition(): array
 {
     return [
+        'user_id'   => \App\Models\User::factory(),
         'kategori'  => fake()->randomElement(['Laravel', 'Tailwind CSS', 'Proyek']),
         'judul'     => fake()->sentence(4),
         'ringkasan' => fake()->sentence(15),

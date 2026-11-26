@@ -4,10 +4,15 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use App\Models\User;
 
 class Post extends Model
 {
     use HasFactory;
-    protected $table = 'posts';
-    protected $fillable = ['kategori', 'judul', 'ringkasan'];
+    protected $fillable = ['user_id', 'kategori', 'judul', 'ringkasan'];
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 }
